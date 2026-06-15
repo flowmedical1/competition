@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FLOW World Cup 2026 prediction contest for Arab national teams." />
+    <title>FLOW | World Cup 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    
+    <style>
+      :root {
+        --navy: #002856;
+        --blue: #3cb4e5;
+        --white: #ffffff;
+        --carbon: #231f20;
+        --yellow: #e8eeac;
+        --green: #93cfa2;
+        --deep: #03111f;
+        --glass: rgba(255, 255, 255, 0.08);
+        --line: rgba(60, 180, 229, 0.25);
+        --soft: rgba(255, 255, 255, 0.7);
+        --danger: #ffb8b8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        min-height: 100vh;
+        color: var(--white);
+        background:
+          radial-gradient(circle at 18% 12%, rgba(60, 180, 229, 0.24), transparent 24rem),
+          radial-gradient(circle at 86% 72%, rgba(147, 207, 162, 0.14), transparent 23rem),
+          linear-gradient(145deg, #020a13 0%, var(--navy) 48%, #04101d 100%);
+        font-family: "Noto Kufi Arabic", "Montserrat", sans-serif;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+          linear-gradient(0deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+        background-size: 28px 28px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.78), transparent 78%);
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .page {
+        position: relative;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: clamp(14px, 4vw, 34px);
+      }
+
+      .page::before,
+      .page::after {
+        content: "";
+        position: fixed;
+        width: 190px;
+        height: 190px;
+        border: 1px solid rgba(60, 180, 229, 0.2);
+        pointer-events: none;
+        animation: drift 12s ease-in-out infinite;
+      }
+
+      .page::before {
+        top: 9vh;
+        right: -78px;
+      }
+
+      .page::after {
+        left: -84px;
+        bottom: 8vh;
+        border-color: rgba(232, 238, 172, 0.17);
+        animation-direction: reverse;
+      }
+
+      .campaign-card {
+        position: relative;
+        width: min(100%, 1080px);
+        max-height: calc(100vh - clamp(28px, 8vw, 68px));
+        overflow: hidden;
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 12px;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045)),
+          rgba(0, 40, 86, 0.38);
+        box-shadow: 0 30px 95px rgba(0, 0, 0, 0.38);
+        backdrop-filter: blur(26px);
+      }
+
+      .campaign-card::before,
+      .campaign-card::after {
+        content: "";
+        position: absolute;
+        width: 78px;
+        height: 78px;
+        border: 2px solid var(--blue);
+        pointer-events: none;
+      }
+
+      .campaign-card::before {
+        top: 14px;
+        right: 14px;
+        border-left: 0;
+        border-bottom: 0;
+      }
+
+      .campaign-card::after {
+        left: 14px;
+        bottom: 14px;
+        border-top: 0;
+        border-right: 0;
+      }
+
+      .card-head {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+        align-items: start;
+        padding: clamp(18px, 4vw, 34px) clamp(18px, 4vw, 38px) 16px;
+      }
+
+      .brand-lockup {
+        display: grid;
+        gap: 14px;
+        min-width: 0;
+      }
+
+      .flow-logo {
+        display: block;
+        width: auto;
+        max-width: 170px;
+        height: auto;
+        max-height: 58px;
+        object-fit: contain;
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        width: max-content;
+        max-width: 100%;
+        color: var(--blue);
+        font-size: 0.76rem;
+        font-weight: 800;
+      }
+
+      .kicker::before {
+        content: "";
+        width: 16px;
+        height: 16px;
+        border: 2px solid currentColor;
+      }
+
+      h1,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        max-width: 770px;
+        font-size: clamp(1.72rem, 5.8vw, 4rem);
+        line-height: 1.16;
+        font-weight: 800;
+      }
+
+      .lead {
+        max-width: 790px;
+        color: var(--soft);
+        font-size: clamp(0.86rem, 2.3vw, 1.05rem);
+        line-height: 1.9;
+      }
+
+      .lang-switch {
+        display: inline-grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 999px;
+        background: rgba(2, 10, 19, 0.42);
+      }
+
+      .lang-switch button {
+        min-width: 56px;
+        min-height: 36px;
+        border: 0;
+        border-radius: 999px;
+        color: rgba(255, 255, 255, 0.72);
+        background: transparent;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 800;
+        transition: background 180ms ease, color 180ms ease;
+      }
+
+      .lang-switch button.active {
+        color: var(--white);
+        background: rgba(60, 180, 229, 0.22);
+      }
+
+      .user-panel {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1.1fr 1.1fr 0.8fr auto;
+        gap: 10px;
+        padding: 0 clamp(18px, 4vw, 38px) 16px;
+      }
+
+      .input-wrap {
+        display: grid;
+        gap: 7px;
+        min-width: 0;
+      }
+
+      label,
+      .micro-label {
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 0.72rem;
+        font-weight: 600;
+      }
+
+      input,
+      select {
+        width: 100%;
+        min-height: 46px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 8px;
+        color: var(--white);
+        background: rgba(2, 10, 19, 0.42);
+        outline: 0;
+        padding: 0 12px;
+        transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      }
+
+      select option {
+        color: var(--carbon);
+      }
+
+      input:focus,
+      select:focus {
+        border-color: rgba(60, 180, 229, 0.76);
+        box-shadow: 0 0 0 4px rgba(60, 180, 229, 0.12);
+        background: rgba(2, 10, 19, 0.62);
+      }
+
+      .rules-toggle {
+        align-self: end;
+        min-height: 46px;
+        border: 1px solid rgba(232, 238, 172, 0.24);
+        border-radius: 8px;
+        color: var(--yellow);
+        background: rgba(232, 238, 172, 0.08);
+        padding: 0 14px;
+        white-space: nowrap;
+      }
+
+      .rules-box {
+        position: relative;
+        z-index: 1;
+        display: none;
+        margin: 0 clamp(18px, 4vw, 38px) 16px;
+        padding: 14px;
+        border: 1px solid rgba(232, 238, 172, 0.18);
+        border-radius: 8px;
+        background: rgba(2, 10, 19, 0.3);
+      }
+
+      .rules-box.open {
+        display: block;
+        animation: softIn 240ms ease both;
+      }
+
+      .rules-box ul {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding: 0 18px;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 0.78rem;
+        line-height: 1.8;
+      }
+
+      .teams-scroll {
+        position: relative;
+        z-index: 1;
+        min-height: 0;
+        overflow: auto;
+        padding: 0 clamp(18px, 4vw, 38px) clamp(18px, 4vw, 34px);
+        scrollbar-color: rgba(60, 180, 229, 0.5) rgba(255, 255, 255, 0.06);
+      }
+
+      .team-accordion {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.045);
+        overflow: hidden;
+      }
+
+      .team-accordion + .team-accordion {
+        margin-top: 10px;
+      }
+
+      .team-trigger {
+        width: 100%;
+        display: grid;
+        grid-template-columns: auto 1fr auto auto;
+        gap: 12px;
+        align-items: center;
+        min-height: 64px;
+        border: 0;
+        color: var(--white);
+        background: linear-gradient(90deg, rgba(60, 180, 229, 0.1), rgba(255, 255, 255, 0.02));
+        padding: 12px 14px;
+        text-align: inherit;
+      }
+
+      .team-trigger:hover {
+        background: linear-gradient(90deg, rgba(60, 180, 229, 0.16), rgba(255, 255, 255, 0.04));
+      }
+
+      .flag {
+        font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+        font-size: 1.75rem;
+      }
+
+      .team-title {
+        display: grid;
+        gap: 2px;
+      }
+
+      .team-name {
+        font-size: 0.94rem;
+        font-weight: 800;
+      }
+
+      .team-sub {
+        color: var(--soft);
+        font-family: "Montserrat", "Noto Kufi Arabic", sans-serif;
+        font-size: 0.72rem;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 30px;
+        border: 1px solid rgba(60, 180, 229, 0.25);
+        border-radius: 999px;
+        color: var(--blue);
+        background: rgba(60, 180, 229, 0.08);
+        padding: 0 10px;
+        font-family: "Montserrat", "Noto Kufi Arabic", sans-serif;
+        font-size: 0.72rem;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .chevron {
+        color: var(--blue);
+        font-family: "Montserrat", sans-serif;
+        transition: transform 220ms ease;
+      }
+
+      .team-accordion.open .chevron {
+        transform: rotate(180deg);
+      }
+
+      .match-list {
+        display: none;
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .team-accordion.open .match-list {
+        display: grid;
+        animation: softIn 240ms ease both;
+      }
+
+      .match-card {
+        display: grid;
+        gap: 12px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(2, 10, 19, 0.28);
+      }
+
+      .match-top {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .side {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      html[dir="rtl"] .side:last-child {
+        justify-content: flex-end;
+      }
+
+      html[dir="ltr"] .side:last-child {
+        justify-content: flex-end;
+      }
+
+      .side b {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.84rem;
+      }
+
+      .vs {
+        color: var(--yellow);
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .match-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        color: var(--soft);
+        font-size: 0.73rem;
+      }
+
+      .predict-row {
+        display: grid;
+        grid-template-columns: minmax(120px, 1fr) 76px 76px auto;
+        gap: 8px;
+        align-items: end;
+      }
+
+      .predict-row input,
+      .predict-row select,
+      .predict-row button {
+        min-height: 42px;
+      }
+
+      .predict-row button {
+        border: 1px solid rgba(60, 180, 229, 0.46);
+        border-radius: 8px;
+        color: var(--white);
+        background: linear-gradient(135deg, rgba(60, 180, 229, 0.95), rgba(0, 40, 86, 0.92));
+        padding: 0 14px;
+        font-weight: 800;
+        white-space: nowrap;
+        transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+      }
+
+      .predict-row button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 32px rgba(60, 180, 229, 0.22);
+      }
+
+      .predict-row button[disabled] {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .match-message {
+        min-height: 20px;
+        color: var(--soft);
+        font-size: 0.74rem;
+      }
+
+      .match-message.success {
+        color: var(--green);
+      }
+
+      .match-message.error {
+        color: var(--danger);
+      }
+
+      .winner-mini {
+        display: grid;
+        gap: 3px;
+        padding: 10px;
+        border: 1px solid rgba(232, 238, 172, 0.16);
+        border-radius: 8px;
+        color: rgba(255, 255, 255, 0.74);
+        background: rgba(232, 238, 172, 0.05);
+        font-size: 0.72rem;
+        line-height: 1.7;
+      }
+
+      .winner-mini strong {
+        color: var(--yellow);
+      }
+
+      .admin-instructions {
+        display: none;
+      }
+
+      @keyframes drift {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) rotate(0deg);
+        }
+        50% {
+          transform: translate3d(14px, -16px, 0) rotate(5deg);
+        }
+      }
+
+      @keyframes softIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 820px) {
+        .campaign-card {
+          max-height: none;
+          min-height: calc(100vh - 28px);
+        }
+
+        .card-head {
+          grid-template-columns: 1fr;
+        }
+
+        .lang-switch {
+          justify-self: start;
+        }
+
+        html[dir="ltr"] .lang-switch {
+          justify-self: end;
+        }
+
+        .user-panel {
+          grid-template-columns: 1fr;
+        }
+
+        .rules-toggle {
+          width: 100%;
+        }
+
+        .predict-row {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .predict-row .winner-select,
+        .predict-row button {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-width: 430px) {
+        .page {
+          padding: 10px;
+        }
+
+        .campaign-card::before,
+        .campaign-card::after {
+          width: 54px;
+          height: 54px;
+        }
+
+        .card-head,
+        .user-panel,
+        .teams-scroll {
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+
+        .flow-logo {
+          max-width: 138px;
+        }
+
+        .team-trigger {
+          grid-template-columns: auto 1fr auto;
+        }
+
+        .team-trigger .pill:nth-of-type(2) {
+          display: none;
+        }
+
+        .match-top {
+          grid-template-columns: 1fr;
+        }
+
+        .vs {
+          justify-self: center;
+        }
+
+        .side,
+        html[dir="rtl"] .side:last-child,
+        html[dir="ltr"] .side:last-child {
+          justify-content: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="page" aria-label="FLOW World Cup Prediction Contest">
+      <div class="campaign-card">
+        <header class="card-head">
+          <div class="brand-lockup">
+            <img class="flow-logo" src="logo.png" alt="FLOW Medical Solutions" />
+            <span class="kicker" data-i18n="campaignLabel">توقعات كأس العالم 2026</span>
+            <h1 data-i18n="title">توقع النتيجة واربح هدية</h1>
+            <p class="lead" data-i18n="description">
+              شارك بتوقعك لمباريات المنتخبات العربية في كأس العالم 2026، والفائز يتم اختياره حسب أقرب توقع للنتيجة الفعلية.
+            </p>
+          </div>
+
+          <div class="lang-switch" aria-label="Language switcher">
+            <button type="button" data-lang="ar" class="active">AR</button>
+            <button type="button" data-lang="en">EN</button>
+          </div>
+        </header>
+
+        <div class="user-panel">
+          <div class="input-wrap">
+            <label for="userName" data-i18n="fullName">الاسم الكامل</label>
+            <input id="userName" type="text" autocomplete="name" />
+          </div>
+          <div class="input-wrap">
+            <label for="userContact" data-i18n="contact">رقم الجوال أو البريد الإلكتروني</label>
+            <input id="userContact" type="text" autocomplete="email" />
+          </div>
+          <div class="input-wrap">
+            <label for="favoriteTeam" data-i18n="favoriteTeam">المنتخب المفضل</label>
+            <input id="favoriteTeam" type="text" />
+          </div>
+          <button class="rules-toggle" type="button" id="rulesToggle" data-i18n="rulesButton">الشروط</button>
+        </div>
+
+        <aside class="rules-box" id="rulesBox">
+          <ul>
+            <li data-i18n="rule1">توقع واحد فقط لكل مباراة</li>
+            <li data-i18n="rule2">يغلق التوقع قبل بداية المباراة</li>
+            <li data-i18n="rule3">الفائز هو صاحب النتيجة الصحيحة</li>
+            <li data-i18n="rule4">عند التعادل بين الفائزين يتم اختيار الأسبق في الإرسال</li>
+            <li data-i18n="rule5">إذا لم توجد نتيجة صحيحة يتم اختيار الأقرب حسب فرق الأهداف ثم مجموع الأهداف</li>
+          </ul>
+        </aside>
+
+        <main class="teams-scroll" id="teamsRoot"></main>
+      </div>
+
+      <template class="admin-instructions" id="googleAppsScriptInstructions">
+Google Sheets fields:
+matchId, name, contact, favoriteTeam, predictedWinner, teamA_goals, teamB_goals, timestamp
+
+Google Apps Script Web App:
+const SHEET_NAME = "Predictions";
+
+function doPost(e) {
+  const sheet = getPredictionsSheet();
+  const data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.matchId,
+    data.name,
+    data.contact,
+    data.favoriteTeam,
+    data.predictedWinner,
+    data.teamA_goals,
+    data.teamB_goals,
+    data.timestamp
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function getPredictionsSheet() {
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = spreadsheet.getSheetByName(SHEET_NAME);
+  if (!sheet) sheet = spreadsheet.insertSheet(SHEET_NAME);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["matchId", "name", "contact", "favoriteTeam", "predictedWinner", "teamA_goals", "teamB_goals", "timestamp"]);
+  }
+  return sheet;
+}
+      </template>
+    </section>
+
+    <script>
+      const GOOGLE_APPS_SCRIPT_URL = "";
+      const adminPredictions = [];
+
+      const translations = {
+        ar: {
+          campaignLabel: "توقعات كأس العالم 2026",
+          title: "توقع النتيجة واربح هدية",
+          description:
+            "شارك بتوقعك لمباريات المنتخبات العربية في كأس العالم 2026، والفائز يتم اختياره حسب أقرب توقع للنتيجة الفعلية.",
+          fullName: "الاسم الكامل",
+          contact: "رقم الجوال أو البريد الإلكتروني",
+          favoriteTeam: "المنتخب المفضل",
+          rulesButton: "الشروط",
+          group: "المجموعة",
+          matches: "مباريات",
+          winnerSelect: "الفائز المتوقع",
+          firstTeam: "الفريق الأول",
+          draw: "تعادل",
+          secondTeam: "الفريق الثاني",
+          goalsA: "أهداف الأول",
+          goalsB: "أهداف الثاني",
+          submit: "إرسال التوقع",
+          loading: "جاري الإرسال...",
+          success: "تم تسجيل توقعك بنجاح.",
+          duplicate: "تم تسجيل توقعك لهذه المباراة مسبقاً.",
+          closed: "انتهى وقت التوقع لهذه المباراة.",
+          required: "أكمل بياناتك والتوقع قبل الإرسال.",
+          invalidContact: "أدخل رقم جوال أو بريد إلكتروني صحيح.",
+          invalidGoals: "أدخل أهدافاً صحيحة من 0 إلى 20.",
+          error: "تعذر إرسال التوقع. حاول مرة أخرى.",
+          pendingWinner: "سيتم إعلان الفائز بعد نهاية المباراة",
+          noPredictions: "لا توجد توقعات متاحة لاحتساب الفائز حالياً.",
+          winnerName: "اسم الفائز",
+          prediction: "توقعه",
+          actual: "النتيجة الفعلية",
+          reason: "سبب الفوز",
+          exact: "توقع النتيجة الصحيحة",
+          correctWinner: "توقع الفائز أو التعادل بشكل صحيح",
+          closestDiff: "الأقرب في فرق الأهداف",
+          closestTotal: "الأقرب حسب فرق الأهداف ثم مجموع الأهداف",
+          ksaTime: "توقيت السعودية",
+          rule1: "توقع واحد فقط لكل مباراة",
+          rule2: "يغلق التوقع قبل بداية المباراة",
+          rule3: "الفائز هو صاحب النتيجة الصحيحة",
+          rule4: "عند التعادل بين الفائزين يتم اختيار الأسبق في الإرسال",
+          rule5: "إذا لم توجد نتيجة صحيحة يتم اختيار الأقرب حسب فرق الأهداف ثم مجموع الأهداف"
+        },
+        en: {
+          campaignLabel: "World Cup 2026 Predictions",
+          title: "Predict the Score and Win a Gift",
+          description:
+            "Submit predictions for Arab national team matches at the 2026 World Cup. The winner is selected by the closest prediction to the final score.",
+          fullName: "Full name",
+          contact: "Mobile number or email",
+          favoriteTeam: "Favorite team",
+          rulesButton: "Rules",
+          group: "Group",
+          matches: "matches",
+          winnerSelect: "Expected winner",
+          firstTeam: "First team",
+          draw: "Draw",
+          secondTeam: "Second team",
+          goalsA: "Team A goals",
+          goalsB: "Team B goals",
+          submit: "Submit prediction",
+          loading: "Submitting...",
+          success: "Your prediction has been submitted.",
+          duplicate: "You already submitted a prediction for this match.",
+          closed: "Prediction time for this match has ended.",
+          required: "Complete your details and prediction before submitting.",
+          invalidContact: "Enter a valid mobile number or email.",
+          invalidGoals: "Enter valid goals from 0 to 20.",
+          error: "Prediction could not be submitted. Try again.",
+          pendingWinner: "Winner will be announced after the match ends",
+          noPredictions: "No predictions are available for winner calculation yet.",
+          winnerName: "Winner name",
+          prediction: "Prediction",
+          actual: "Actual result",
+          reason: "Winning reason",
+          exact: "Exact score prediction",
+          correctWinner: "Correct winner or draw",
+          closestDiff: "Closest goal difference",
+          closestTotal: "Closest goal difference then total goals",
+          ksaTime: "Saudi time",
+          rule1: "One prediction only for each match",
+          rule2: "Predictions close before kickoff",
+          rule3: "The winner is the exact score predictor",
+          rule4: "If multiple winners tie, the earliest submission wins",
+          rule5: "If no exact score exists, the closest goal difference then total goals wins"
+        }
+      };
+
+      const teams = [
+        { ar: "السعودية", en: "Saudi Arabia", flag: "🇸🇦" },
+        { ar: "المغرب", en: "Morocco", flag: "🇲🇦" },
+        { ar: "قطر", en: "Qatar", flag: "🇶🇦" },
+        { ar: "تونس", en: "Tunisia", flag: "🇹🇳" },
+        { ar: "الجزائر", en: "Algeria", flag: "🇩🇿" },
+        { ar: "مصر", en: "Egypt", flag: "🇪🇬" },
+        { ar: "العراق", en: "Iraq", flag: "🇮🇶" },
+        { ar: "الأردن", en: "Jordan", flag: "🇯🇴" }
+      ];
+
+      const teamNames = {
+        "السعودية": "Saudi Arabia",
+        "إسبانيا": "Spain",
+        "أوروغواي": "Uruguay",
+        "الرأس الأخضر": "Cape Verde",
+        "المغرب": "Morocco",
+        "البرازيل": "Brazil",
+        "اسكتلندا": "Scotland",
+        "هايتي": "Haiti",
+        "قطر": "Qatar",
+        "سويسرا": "Switzerland",
+        "كندا": "Canada",
+        "البوسنة والهرسك": "Bosnia and Herzegovina",
+        "تونس": "Tunisia",
+        "السويد": "Sweden",
+        "اليابان": "Japan",
+        "هولندا": "Netherlands",
+        "الجزائر": "Algeria",
+        "الأرجنتين": "Argentina",
+        "الأردن": "Jordan",
+        "النمسا": "Austria",
+        "مصر": "Egypt",
+        "بلجيكا": "Belgium",
+        "نيوزيلندا": "New Zealand",
+        "إيران": "Iran",
+        "العراق": "Iraq",
+        "النرويج": "Norway",
+        "فرنسا": "France",
+        "السنغال": "Senegal"
+      };
+
+      const matches = [
+        { matchId: "ksa-uru-2026", arabTeam: "السعودية", group: "H", teamA: "السعودية", teamAFlag: "🇸🇦", teamB: "أوروغواي", teamBFlag: "🇺🇾", date: "2026-06-15", timeKSA: "01:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "ksa-esp-2026", arabTeam: "السعودية", group: "H", teamA: "السعودية", teamAFlag: "🇸🇦", teamB: "إسبانيا", teamBFlag: "🇪🇸", date: "2026-06-21", timeKSA: "07:00 PM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "ksa-cpv-2026", arabTeam: "السعودية", group: "H", teamA: "الرأس الأخضر", teamAFlag: "🇨🇻", teamB: "السعودية", teamBFlag: "🇸🇦", date: "2026-06-27", timeKSA: "03:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "mar-bra-2026", arabTeam: "المغرب", group: "C", teamA: "البرازيل", teamAFlag: "🇧🇷", teamB: "المغرب", teamBFlag: "🇲🇦", date: "2026-06-14", timeKSA: "01:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "mar-sco-2026", arabTeam: "المغرب", group: "C", teamA: "اسكتلندا", teamAFlag: "🏴", teamB: "المغرب", teamBFlag: "🇲🇦", date: "2026-06-20", timeKSA: "01:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "mar-hti-2026", arabTeam: "المغرب", group: "C", teamA: "المغرب", teamAFlag: "🇲🇦", teamB: "هايتي", teamBFlag: "🇭🇹", date: "2026-06-25", timeKSA: "01:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "qat-sui-2026", arabTeam: "قطر", group: "B", teamA: "قطر", teamAFlag: "🇶🇦", teamB: "سويسرا", teamBFlag: "🇨🇭", date: "2026-06-13", timeKSA: "10:00 PM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "qat-can-2026", arabTeam: "قطر", group: "B", teamA: "كندا", teamAFlag: "🇨🇦", teamB: "قطر", teamBFlag: "🇶🇦", date: "2026-06-19", timeKSA: "01:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "qat-bih-2026", arabTeam: "قطر", group: "B", teamA: "البوسنة والهرسك", teamAFlag: "🇧🇦", teamB: "قطر", teamBFlag: "🇶🇦", date: "2026-06-24", timeKSA: "10:00 PM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "tun-swe-2026", arabTeam: "تونس", group: "F", teamA: "السويد", teamAFlag: "🇸🇪", teamB: "تونس", teamBFlag: "🇹🇳", date: "2026-06-15", timeKSA: "05:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "tun-jpn-2026", arabTeam: "تونس", group: "F", teamA: "تونس", teamAFlag: "🇹🇳", teamB: "اليابان", teamBFlag: "🇯🇵", date: "2026-06-21", timeKSA: "07:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "tun-ned-2026", arabTeam: "تونس", group: "F", teamA: "تونس", teamAFlag: "🇹🇳", teamB: "هولندا", teamBFlag: "🇳🇱", date: "2026-06-26", timeKSA: "02:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "alg-arg-2026", arabTeam: "الجزائر", group: "J", teamA: "الأرجنتين", teamAFlag: "🇦🇷", teamB: "الجزائر", teamBFlag: "🇩🇿", date: "2026-06-17", timeKSA: "04:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "alg-jor-2026", arabTeam: "الجزائر", group: "J", teamA: "الأردن", teamAFlag: "🇯🇴", teamB: "الجزائر", teamBFlag: "🇩🇿", date: "2026-06-23", timeKSA: "06:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "alg-aut-2026", arabTeam: "الجزائر", group: "J", teamA: "الجزائر", teamAFlag: "🇩🇿", teamB: "النمسا", teamBFlag: "🇦🇹", date: "2026-06-28", timeKSA: "05:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "egy-bel-2026", arabTeam: "مصر", group: "G", teamA: "بلجيكا", teamAFlag: "🇧🇪", teamB: "مصر", teamBFlag: "🇪🇬", date: "2026-06-15", timeKSA: "10:00 PM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "egy-nzl-2026", arabTeam: "مصر", group: "G", teamA: "نيوزيلندا", teamAFlag: "🇳🇿", teamB: "مصر", teamBFlag: "🇪🇬", date: "2026-06-22", timeKSA: "04:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "egy-iri-2026", arabTeam: "مصر", group: "G", teamA: "مصر", teamAFlag: "🇪🇬", teamB: "إيران", teamBFlag: "🇮🇷", date: "2026-06-27", timeKSA: "06:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "irq-nor-2026", arabTeam: "العراق", group: "I", teamA: "العراق", teamAFlag: "🇮🇶", teamB: "النرويج", teamBFlag: "🇳🇴", date: "2026-06-17", timeKSA: "01:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "irq-fra-2026", arabTeam: "العراق", group: "I", teamA: "فرنسا", teamAFlag: "🇫🇷", teamB: "العراق", teamBFlag: "🇮🇶", date: "2026-06-23", timeKSA: "12:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "irq-sen-2026", arabTeam: "العراق", group: "I", teamA: "السنغال", teamAFlag: "🇸🇳", teamB: "العراق", teamBFlag: "🇮🇶", date: "2026-06-26", timeKSA: "10:00 PM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "jor-aut-2026", arabTeam: "الأردن", group: "J", teamA: "النمسا", teamAFlag: "🇦🇹", teamB: "الأردن", teamBFlag: "🇯🇴", date: "2026-06-17", timeKSA: "07:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "alg-jor-2026", arabTeam: "الأردن", group: "J", teamA: "الأردن", teamAFlag: "🇯🇴", teamB: "الجزائر", teamBFlag: "🇩🇿", date: "2026-06-23", timeKSA: "06:00 AM", actualScore: { teamA: null, teamB: null } },
+        { matchId: "jor-arg-2026", arabTeam: "الأردن", group: "J", teamA: "الأردن", teamAFlag: "🇯🇴", teamB: "الأرجنتين", teamBFlag: "🇦🇷", date: "2026-06-28", timeKSA: "05:00 AM", actualScore: { teamA: null, teamB: null } }
+      ];
+
+      const state = {
+        lang: localStorage.getItem("flowLang") || "ar"
+      };
+
+      const root = document.getElementById("teamsRoot");
+      const fields = {
+        name: document.getElementById("userName"),
+        contact: document.getElementById("userContact"),
+        favoriteTeam: document.getElementById("favoriteTeam")
+      };
+
+      function t(key) {
+        return translations[state.lang][key] || translations.ar[key] || key;
+      }
+
+      function displayName(name) {
+        return state.lang === "ar" ? name : teamNames[name] || name;
+      }
+
+      function formatDate(match) {
+        const iso = `${match.date}T${toTwentyFourHour(match.timeKSA)}:00+03:00`;
+        return new Intl.DateTimeFormat(state.lang === "ar" ? "ar-SA" : "en-US", {
+          dateStyle: "medium",
+          timeStyle: "short",
+          timeZone: "Asia/Riyadh"
+        }).format(new Date(iso));
+      }
+
+      function toTwentyFourHour(time) {
+        const parts = time.match(/^(\d{1,2}):(\d{2})\s?(AM|PM)$/i);
+        let hours = Number(parts[1]);
+        const minutes = parts[2];
+        const period = parts[3].toUpperCase();
+        if (period === "AM" && hours === 12) hours = 0;
+        if (period === "PM" && hours !== 12) hours += 12;
+        return `${String(hours).padStart(2, "0")}:${minutes}`;
+      }
+
+      function matchStart(match) {
+        return new Date(`${match.date}T${toTwentyFourHour(match.timeKSA)}:00+03:00`);
+      }
+
+      function predictionKey(matchId) {
+        return `flow_wc_prediction_${matchId}`;
+      }
+
+      function validateUserInfo() {
+        const name = fields.name.value.trim();
+        const contact = fields.contact.value.trim();
+        const favoriteTeam = fields.favoriteTeam.value.trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const phonePattern = /^\+?[0-9\s()-]{8,20}$/;
+
+        if (!name || !contact || !favoriteTeam) return { ok: false, message: t("required") };
+        if (!emailPattern.test(contact) && !phonePattern.test(contact)) return { ok: false, message: t("invalidContact") };
+        return { ok: true, name, contact, favoriteTeam };
+      }
+
+      function validateGoals(a, b) {
+        return Number.isInteger(a) && Number.isInteger(b) && a >= 0 && b >= 0 && a <= 20 && b <= 20;
+      }
+
+      function getWinnerFromScore(teamA, teamB) {
+        if (teamA > teamB) return "teamA";
+        if (teamB > teamA) return "teamB";
+        return "draw";
+      }
+
+      function predictionOutcome(prediction, actualScore) {
+        const predictedDiff = prediction.teamA_goals - prediction.teamB_goals;
+        const actualDiff = actualScore.teamA - actualScore.teamB;
+        const predictedTotal = prediction.teamA_goals + prediction.teamB_goals;
+        const actualTotal = actualScore.teamA + actualScore.teamB;
+        const exactScore = prediction.teamA_goals === actualScore.teamA && prediction.teamB_goals === actualScore.teamB;
+        const correctWinner = prediction.predictedWinner === getWinnerFromScore(actualScore.teamA, actualScore.teamB);
+
+        return {
+          exactScore,
+          correctWinner,
+          goalDifferenceGap: Math.abs(predictedDiff - actualDiff),
+          totalGoalsGap: Math.abs(predictedTotal - actualTotal)
+        };
+      }
+
+      function rankPredictions(predictions, actualScore) {
+        return [...predictions].sort((a, b) => {
+          const outcomeA = predictionOutcome(a, actualScore);
+          const outcomeB = predictionOutcome(b, actualScore);
+          if (outcomeA.exactScore !== outcomeB.exactScore) return outcomeA.exactScore ? -1 : 1;
+          if (outcomeA.correctWinner !== outcomeB.correctWinner) return outcomeA.correctWinner ? -1 : 1;
+          if (outcomeA.goalDifferenceGap !== outcomeB.goalDifferenceGap) return outcomeA.goalDifferenceGap - outcomeB.goalDifferenceGap;
+          if (outcomeA.totalGoalsGap !== outcomeB.totalGoalsGap) return outcomeA.totalGoalsGap - outcomeB.totalGoalsGap;
+          return new Date(a.timestamp) - new Date(b.timestamp);
+        });
+      }
+
+      function winnerReason(outcome) {
+        if (outcome.exactScore) return t("exact");
+        if (outcome.correctWinner) return t("correctWinner");
+        if (outcome.goalDifferenceGap === 0) return t("closestDiff");
+        return t("closestTotal");
+      }
+
+      function renderWinner(match) {
+        if (match.actualScore.teamA === null || match.actualScore.teamB === null) {
+          return `<div class="winner-mini">${t("pendingWinner")}</div>`;
+        }
+
+        const predictions = adminPredictions.filter((item) => item.matchId === match.matchId);
+        const local = localStorage.getItem(predictionKey(match.matchId));
+        if (local) predictions.push(JSON.parse(local));
+
+        if (!predictions.length) return `<div class="winner-mini">${t("noPredictions")}</div>`;
+
+        const winner = rankPredictions(predictions, match.actualScore)[0];
+        const outcome = predictionOutcome(winner, match.actualScore);
+
+        return `
+          <div class="winner-mini">
+            <span>${t("winnerName")}: <strong>${winner.name}</strong></span>
+            <span>${t("prediction")}: <strong>${winner.teamA_goals} - ${winner.teamB_goals}</strong></span>
+            <span>${t("actual")}: <strong>${match.actualScore.teamA} - ${match.actualScore.teamB}</strong></span>
+            <span>${t("reason")}: <strong>${winnerReason(outcome)}</strong></span>
+          </div>
+        `;
+      }
+
+      function renderTeams() {
+        root.innerHTML = teams
+          .map((team, index) => {
+            const teamMatches = matches.filter((match) => match.arabTeam === team.ar);
+            const group = teamMatches[0] ? teamMatches[0].group : "-";
+            const openClass = index === 0 ? " open" : "";
+            return `
+              <article class="team-accordion${openClass}">
+                <button class="team-trigger" type="button" aria-expanded="${index === 0 ? "true" : "false"}">
+                  <span class="flag">${team.flag}</span>
+                  <span class="team-title">
+                    <span class="team-name">${state.lang === "ar" ? team.ar : team.en}</span>
+                    <span class="team-sub">${t("group")} ${group}</span>
+                  </span>
+                  <span class="pill">${teamMatches.length} ${t("matches")}</span>
+                  <span class="chevron">⌄</span>
+                </button>
+                <div class="match-list">
+                  ${teamMatches.map(renderMatch).join("")}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function renderMatch(match) {
+        const isClosed = new Date() >= matchStart(match);
+        const isDuplicate = Boolean(localStorage.getItem(predictionKey(match.matchId)));
+        const disabled = isClosed || isDuplicate ? "disabled" : "";
+        const initialMessage = isClosed ? t("closed") : isDuplicate ? t("duplicate") : "";
+        const initialType = isClosed || isDuplicate ? "error" : "";
+
+        return `
+          <article class="match-card" data-match-id="${match.matchId}">
+            <div class="match-top">
+              <div class="side"><span class="flag">${match.teamAFlag}</span><b>${displayName(match.teamA)}</b></div>
+              <span class="vs">VS</span>
+              <div class="side"><b>${displayName(match.teamB)}</b><span class="flag">${match.teamBFlag}</span></div>
+            </div>
+            <div class="match-meta">
+              <span>${formatDate(match)}</span>
+              <span>${t("ksaTime")}</span>
+            </div>
+            <div class="predict-row">
+              <div class="input-wrap winner-select">
+                <span class="micro-label">${t("winnerSelect")}</span>
+                <select data-field="winner" ${disabled}>
+                  <option value="">${t("winnerSelect")}</option>
+                  <option value="teamA">${t("firstTeam")}</option>
+                  <option value="draw">${t("draw")}</option>
+                  <option value="teamB">${t("secondTeam")}</option>
+                </select>
+              </div>
+              <div class="input-wrap">
+                <span class="micro-label">${t("goalsA")}</span>
+                <input data-field="teamA" type="number" min="0" max="20" inputmode="numeric" ${disabled} />
+              </div>
+              <div class="input-wrap">
+                <span class="micro-label">${t("goalsB")}</span>
+                <input data-field="teamB" type="number" min="0" max="20" inputmode="numeric" ${disabled} />
+              </div>
+              <button type="button" data-submit="${match.matchId}" ${disabled}>${t("submit")}</button>
+            </div>
+            <div class="match-message ${initialType}" data-message>${initialMessage}</div>
+            ${renderWinner(match)}
+          </article>
+        `;
+      }
+
+      async function submitPrediction(matchId) {
+        const match = matches.find((item) => item.matchId === matchId);
+        const card = document.querySelector(`[data-match-id="${matchId}"]`);
+        const message = card.querySelector("[data-message]");
+        const button = card.querySelector("[data-submit]");
+        const winner = card.querySelector('[data-field="winner"]').value;
+        const teamA = Number(card.querySelector('[data-field="teamA"]').value);
+        const teamB = Number(card.querySelector('[data-field="teamB"]').value);
+        const user = validateUserInfo();
+
+        message.className = "match-message";
+        message.textContent = "";
+
+        if (new Date() >= matchStart(match)) return setMessage(message, t("closed"), "error");
+        if (localStorage.getItem(predictionKey(matchId))) return setMessage(message, t("duplicate"), "error");
+        if (!user.ok) return setMessage(message, user.message, "error");
+        if (!winner || !validateGoals(teamA, teamB)) return setMessage(message, !winner ? t("required") : t("invalidGoals"), "error");
+
+        const payload = {
+          matchId,
+          name: user.name,
+          contact: user.contact,
+          favoriteTeam: user.favoriteTeam,
+          predictedWinner: winner,
+          teamA_goals: teamA,
+          teamB_goals: teamB,
+          timestamp: new Date().toISOString()
+        };
+
+        button.disabled = true;
+        button.textContent = t("loading");
+
+        try {
+          if (GOOGLE_APPS_SCRIPT_URL) {
+            await fetch(GOOGLE_APPS_SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload)
+            });
+          }
+
+          localStorage.setItem(predictionKey(matchId), JSON.stringify(payload));
+          card.querySelectorAll("input, select, button").forEach((element) => {
+            if (!element.closest(".lang-switch")) element.disabled = true;
+          });
+          setMessage(message, t("success"), "success");
+        } catch (error) {
+          button.disabled = false;
+          button.textContent = t("submit");
+          setMessage(message, t("error"), "error");
+        }
+      }
+
+      function setMessage(element, text, type) {
+        element.textContent = text;
+        element.className = `match-message ${type}`;
+      }
+
+      function applyLanguage(lang) {
+        state.lang = lang;
+        localStorage.setItem("flowLang", lang);
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          element.textContent = t(element.dataset.i18n);
+        });
+        document.querySelectorAll("[data-lang]").forEach((button) => {
+          button.classList.toggle("active", button.dataset.lang === lang);
+        });
+        renderTeams();
+      }
+
+      document.querySelector(".lang-switch").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-lang]");
+        if (button) applyLanguage(button.dataset.lang);
+      });
+
+      document.getElementById("rulesToggle").addEventListener("click", () => {
+        document.getElementById("rulesBox").classList.toggle("open");
+      });
+
+      root.addEventListener("click", (event) => {
+        const trigger = event.target.closest(".team-trigger");
+        const submit = event.target.closest("[data-submit]");
+
+        if (trigger) {
+          const accordion = trigger.closest(".team-accordion");
+          const isOpen = accordion.classList.toggle("open");
+          trigger.setAttribute("aria-expanded", String(isOpen));
+        }
+
+        if (submit) submitPrediction(submit.dataset.submit);
+      });
+
+      applyLanguage(state.lang);
+    </script>
+  </body>
+</html>
