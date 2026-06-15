@@ -1050,6 +1050,8 @@ function getPredictionsSheet() {
         const disabled = isClosed || isDuplicate ? "disabled" : "";
         const initialMessage = isClosed ? t("closed") : isDuplicate ? t("duplicate") : "";
         const initialType = isClosed || isDuplicate ? "error" : "";
+        const teamALabel = `${match.teamAFlag} ${displayName(match.teamA)}`;
+        const teamBLabel = `${match.teamBFlag} ${displayName(match.teamB)}`;
 
         return `
           <article class="match-card" data-match-id="${match.matchId}">
@@ -1067,18 +1069,18 @@ function getPredictionsSheet() {
                 <span class="micro-label">${t("winnerSelect")}</span>
                 <select data-field="winner" ${disabled}>
                   <option value="">${t("winnerSelect")}</option>
-                  <option value="teamA">${t("firstTeam")}</option>
-                  <option value="draw">${t("draw")}</option>
-                  <option value="teamB">${t("secondTeam")}</option>
+                  <option value="teamA">${teamALabel}</option>
+                  <option value="draw">🤝 ${t("draw")}</option>
+                  <option value="teamB">${teamBLabel}</option>
                 </select>
               </div>
               <div class="input-wrap">
-                <span class="micro-label">${t("goalsA")}</span>
-                <input data-field="teamA" type="number" min="0" max="20" inputmode="numeric" ${disabled} />
+                <span class="micro-label">${teamALabel}</span>
+                <input data-field="teamA" type="number" min="0" max="20" inputmode="numeric" placeholder="0" ${disabled} />
               </div>
               <div class="input-wrap">
-                <span class="micro-label">${t("goalsB")}</span>
-                <input data-field="teamB" type="number" min="0" max="20" inputmode="numeric" ${disabled} />
+                <span class="micro-label">${teamBLabel}</span>
+                <input data-field="teamB" type="number" min="0" max="20" inputmode="numeric" placeholder="0" ${disabled} />
               </div>
               <button type="button" data-submit="${match.matchId}" ${disabled}>${t("submit")}</button>
             </div>
@@ -1117,7 +1119,8 @@ function getPredictionsSheet() {
           email: user.contact.includes("@") ? user.contact : "",
           favoriteTeam: user.favoriteTeam,
           predictedWinner: winner,
-          predictedWinnerLabel: winner === "teamA" ? match.teamA : winner === "teamB" ? match.teamB : "تعادل",
+          predictedWinnerLabel: winner === "teamA" ? `${match.teamAFlag} ${match.teamA}` : winner === "teamB" ? `${match.teamBFlag} ${match.teamB}` : "🤝 تعادل",
+          predictedWinnerTeam: winner === "teamA" ? match.teamA : winner === "teamB" ? match.teamB : "تعادل",
           teamA: match.teamA,
           teamB: match.teamB,
           teamA_goals: teamA,
