@@ -677,7 +677,20 @@
           <div class="input-wrap">
             <label for="favoriteTeam" data-i18n="favoriteTeam">المنتخب المفضل</label>
             <input id="favoriteTeam" type="text" />
-   
+          </div>
+          <button class="rules-toggle" type="button" id="rulesToggle" data-i18n="rulesButton">الشروط</button>
+        </div>
+
+        <aside class="rules-box" id="rulesBox">
+          <ul>
+            <li data-i18n="rule1">توقع واحد فقط لكل مباراة</li>
+            <li data-i18n="rule2">التوقعات مفتوحة حاليًا لكل المباريات</li>
+            <li data-i18n="rule3">الفائز هو صاحب النتيجة الصحيحة</li>
+            <li data-i18n="rule4">عند التعادل بين الفائزين يتم اختيار الأسبق في الإرسال</li>
+            <li data-i18n="rule5">إذا لم توجد نتيجة صحيحة يتم اختيار الأقرب حسب فرق الأهداف ثم مجموع الأهداف</li>
+          </ul>
+        </aside>
+
         <main class="teams-scroll" id="teamsRoot"></main>
       </div>
 
@@ -717,7 +730,7 @@ function getPredictionsSheet() {
     </section>
 
     <script>
-      const GOOGLE_APPS_SCRIPT_URL = "";
+      const GOOGLE_APPS_SCRIPT_URL = "https://formspree.io/f/mojzrebo";
       const adminPredictions = [];
 
       const translations = {
@@ -759,7 +772,7 @@ function getPredictionsSheet() {
           closestTotal: "الأقرب حسب فرق الأهداف ثم مجموع الأهداف",
           ksaTime: "توقيت السعودية",
           rule1: "توقع واحد فقط لكل مباراة",
-          rule2: "يغلق التوقع قبل بداية المباراة",
+          rule2: "التوقعات مفتوحة حاليًا لكل المباريات",
           rule3: "الفائز هو صاحب النتيجة الصحيحة",
           rule4: "عند التعادل بين الفائزين يتم اختيار الأسبق في الإرسال",
           rule5: "إذا لم توجد نتيجة صحيحة يتم اختيار الأقرب حسب فرق الأهداف ثم مجموع الأهداف"
@@ -802,7 +815,7 @@ function getPredictionsSheet() {
           closestTotal: "Closest goal difference then total goals",
           ksaTime: "Saudi time",
           rule1: "One prediction only for each match",
-          rule2: "Predictions close before kickoff",
+          rule2: "Predictions are currently open for all matches",
           rule3: "The winner is the exact score predictor",
           rule4: "If multiple winners tie, the earliest submission wins",
           rule5: "If no exact score exists, the closest goal difference then total goals wins"
@@ -1032,7 +1045,7 @@ function getPredictionsSheet() {
       }
 
       function renderMatch(match) {
-        const isClosed = new Date() >= matchStart(match);
+        const isClosed = false;
         const isDuplicate = Boolean(localStorage.getItem(predictionKey(match.matchId)));
         const disabled = isClosed || isDuplicate ? "disabled" : "";
         const initialMessage = isClosed ? t("closed") : isDuplicate ? t("duplicate") : "";
@@ -1088,19 +1101,28 @@ function getPredictionsSheet() {
         message.className = "match-message";
         message.textContent = "";
 
-        if (new Date() >= matchStart(match)) return setMessage(message, t("closed"), "error");
+        // Predictions are intentionally open for all matches.
         if (localStorage.getItem(predictionKey(matchId))) return setMessage(message, t("duplicate"), "error");
         if (!user.ok) return setMessage(message, user.message, "error");
         if (!winner || !validateGoals(teamA, teamB)) return setMessage(message, !winner ? t("required") : t("invalidGoals"), "error");
 
         const payload = {
           matchId,
+          match: `${match.teamA} vs ${match.teamB}`,
+          matchDate: match.date,
+          matchTimeKSA: match.timeKSA,
+          group: match.group,
           name: user.name,
           contact: user.contact,
+          email: user.contact.includes("@") ? user.contact : "",
           favoriteTeam: user.favoriteTeam,
           predictedWinner: winner,
+          predictedWinnerLabel: winner === "teamA" ? match.teamA : winner === "teamB" ? match.teamB : "تعادل",
+          teamA: match.teamA,
+          teamB: match.teamB,
           teamA_goals: teamA,
           teamB_goals: teamB,
+          predictionText: `${match.teamA} ${teamA} - ${teamB} ${match.teamB}`,
           timestamp: new Date().toISOString()
         };
 
@@ -1109,12 +1131,18 @@ function getPredictionsSheet() {
 
         try {
           if (GOOGLE_APPS_SCRIPT_URL) {
-            await fetch(GOOGLE_APPS_SCRIPT_URL, {
+            const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
               method: "POST",
-              mode: "no-cors",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
               body: JSON.stringify(payload)
             });
+
+            if (!response.ok) {
+              throw new Error("Formspree submission failed");
+            }
           }
 
           localStorage.setItem(predictionKey(matchId), JSON.stringify(payload));
